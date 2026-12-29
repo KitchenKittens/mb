@@ -1,6 +1,6 @@
-//36人分の変数を宣言（ループで）
+//32人分の変数を宣言（ループで）
 const people = [];
-for (let i=1; i<=36; i++){
+for (let i=1; i<=32; i++){
     const person = {
         id: i.toString(),
         modalId: `easyModal${i}`,

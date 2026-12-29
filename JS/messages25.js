@@ -66,9 +66,6 @@ function updateBook() {
     pages.forEach((page, index) => {
         page.classList.toggle('active', index === currentPage);
     });
-
-    document.getElementById('prev-btn').disabled = currentPage === 0;
-    document.getElementById('next-btn').disabled = currentPage === totalPages;
 }
 
 function nextPage() {
@@ -115,4 +112,3 @@ document.getElementById('book').addEventListener('touchend', function(event) {
 // Initialize the book
 createPages();
 updateBook();
-
