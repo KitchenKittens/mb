@@ -17,3 +17,10 @@ function animate(element, className) {
 
 // Execution
 animate(dots, "dots--animate");
+
+// Redirect to the newest page after a certain time period
+setTimeout(() => {
+    const yearPages = document.querySelectorAll('.year-menu a[href^="messages"]');
+    const newestPage = yearPages[yearPages.length - 1];
+    if (newestPage) window.location.href = newestPage.href;
+}, 30000);
