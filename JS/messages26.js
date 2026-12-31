@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // バブル生成 for each section
   sections.forEach((sec) => {
     const i = Number(sec.dataset.index);
-    const m = messages[i] || { title:`Title ${i+1}`, meta:"meta", text:"text", img:`${basePath}/photo${(i%26)+1}.jpg` };
+    const m = messages[i] || { title:`Title ${i+1}`, meta:"meta", text:"text", img:`${basePath}/photo_${String.fromCharCode(65 + (i % 26))}.webp`};
     const bubble = document.createElement('div');
     bubble.className = 'bubble';
     if (i === sections.length - 1) bubble.classList.add('final');
