@@ -5,7 +5,7 @@ An annual birthday website for Mizuho. Each year adds one new page, and earlier 
 ## Flow
 
 ```
-index.html  ──"▻ Click"──▶  loading.html  ──▶  messages23.html … messages27.html
+index.html  ──"▻ Click"──▶  loading.html  ──▶  HTML/messages23.html … HTML/messages27.html
 (cover slideshow)           (year menu)         (one page per year)
 ```
 
@@ -16,11 +16,7 @@ index.html  ──"▻ Click"──▶  loading.html  ──▶  messages23.html
 ```
 index.html            Cover: photo slideshow (jQuery + slick, from CDN)
 loading.html          Loading animation and the year menu (.year-menu-list)
-messages23.html       23rd birthday: message board
-messages24.html       24th: "24 Reasons Why" flip cards
-messages25.html       25th: photo book
-messages26.html       26th: timeline of 26 moments
-messages27.html       27th: arcade slot machine
+HTML/                 messages23-27.htmls for each year 
 CSS/                  sanitize.css (shared reset), index.css, loading.css, messages23–27.css
 JS/                   script.js (cover), loading.js, messages23–27.js
 IMG/                  23rd photos and the cover photos (cover photos stay JPG)
@@ -63,8 +59,8 @@ IMG24/ … IMG27/       Photos and favicon for each year
 For age `NN` (year = 1999 + NN):
 
 1. Convert the photos to WebP (the `optimize-project-images` skill does this on Claude) and place them in `IMGNN/` with `faviconNN.ico`.
-2. Create `messagesNN.html`, `CSS/messagesNN.css` and `JS/messagesNN.js`. Copy the nearest existing page as a starting point.
-3. In `loading.html`, add `<li><a href="messagesNN.html">▻NNth Birthday</a></li>` to the end of `.year-menu-list`. The redirect in `JS/loading.js` sends visitors to the last link in that list.
+2. Create `HTML/messagesNN.html`, `CSS/messagesNN.css` and `JS/messagesNN.js`. Copy the nearest existing page as a starting point.
+3. In `loading.html`, add `<li><a href="HTML/messagesNN.html">▻NNth Birthday</a></li>` to the end of `.year-menu-list`. The redirect in `JS/loading.js` sends visitors to the last link in that list.
 4. Leave earlier pages and their assets unchanged unless fixing a bug.
 5. Follow the common layout and footer above.
 

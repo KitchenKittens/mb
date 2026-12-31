@@ -1,6 +1,6 @@
 // ./JS/messages26.js
 document.addEventListener('DOMContentLoaded', () => {
-  const basePath = 'IMG26';
+  const basePath = '../IMG26';
   const counter = document.getElementById('counter');
   const sections = Array.from(document.querySelectorAll('.bubble-section'));
 
