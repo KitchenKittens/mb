@@ -29,7 +29,7 @@ IMG24/ … IMG27/       Photos and favicon for each year
 
 ## Yearly pages
 
-| Age | Date | Concept | Items | Interaction | Content lives in | Look | Fonts |
+| Age | Date | Concept | Items | Interaction | Content lives in | Looks and Colors | Fonts |
 |----|----|----|----|----|----|----|----|
 | 23 | 2022/11/19 | Message board from friends and family | 32 people | Hover or tap a photo to open a message | HTML | Pastel pink to lavender | Noto Serif JP/KR |
 | 24 | 2023/11/19 | "24 Reasons Why" | 24 cards | Flip cards, flip all front or back, back to top | HTML | Teal to pink; Dancing Script | Klee One, Macondo |
@@ -56,28 +56,27 @@ IMG24/ … IMG27/       Photos and favicon for each year
 - Photos are WebP, resized so the long edge is at most 1200 px (quality 82), and page code refers to the `.webp` files.
 - Exceptions: the seven cover photos in `IMG/` (`Acropolis`, `AthensSunset`, `Capri`, `EiffelNight`, `London`, `Panthenon`, `Santorini`) stay as JPG because the cover fills the screen at full size.
 - Favicons stay as `.ico`.
-- The original JPG and PNG files for 23–26 are still in the repository. The 27th originals have been removed.
 - File names are case-sensitive once hosted. `.jpg` and `.JPG` are different files. Use relative paths.
 
 ## Adding a new year
 
 For age `NN` (year = 1999 + NN):
 
-1. Convert the photos to WebP (the `optimize-project-images` skill does this) and place them in `IMGNN/` with `faviconNN.ico`.
+1. Convert the photos to WebP (the `optimize-project-images` skill does this on Claude) and place them in `IMGNN/` with `faviconNN.ico`.
 2. Create `messagesNN.html`, `CSS/messagesNN.css` and `JS/messagesNN.js`. Copy the nearest existing page as a starting point.
 3. In `loading.html`, add `<li><a href="messagesNN.html">▻NNth Birthday</a></li>` to the end of `.year-menu-list`. The redirect in `JS/loading.js` sends visitors to the last link in that list.
 4. Leave earlier pages and their assets unchanged unless fixing a bug.
 5. Follow the common layout and footer above.
 
 **Code**
-- Keep content in one data array and generate repeated markup from it. Do not copy HTML or JS blocks per item.
+- Keep content in one data array and generate repeated markup from it. Try not to copy HTML or JS blocks per item.
 - Use `defer` on scripts.
 - Bind events once, or use event delegation, instead of one listener per item.
 - Wrap scripts in an IIFE or module to avoid globals.
 - Respect `prefers-reduced-motion`, and remove temporary effect elements after they finish (see `JS/messages27.js`).
 
 **Loading efficiency** (higher priority than architecture)
-- Resize photos before committing: about 1200 px on the long edge, WebP, ideally under 200 KB each. Never commit HEIC files.
+- Resize photos before committing: about 1200 px on the long edge, WebP, ideally under 200 KB each. Never commit HEIC files. Refer to a local SKILL.md or `/optimize-project-images ` on Claude.
 - Lazy load anything off screen (`loading="lazy"`, `decoding="async"`), and preload only what is shown next.
 - Request only the Google Fonts families and weights a page uses.
 - Animate `transform` and `opacity` only, and stop animation loops that are not visible.
@@ -88,33 +87,3 @@ For age `NN` (year = 1999 + NN):
 - Check the console for errors and missing images.
 - Count items against the age, and count the rare or special items.
 - Check the date and age in the footer.
-
-## Status
-
-Measured on 31 December 2026 in a headless browser at phone width. The figures are the photos each page loads.
-
-| Page | Photos before | Photos now |
-|----|----|----|
-| Cover (`index.html`) | 5.2 MB | 5.2 MB (kept as JPG) |
-| 23rd (`messages23.html`) | 6.5 MB | 3.0 MB |
-| 24th (`messages24.html`) | 45.5 MB | 5.8 MB |
-| 25th (`messages25.html`) | 23.5 MB | 2.8 MB |
-| 26th (`messages26.html`) | 22.6 MB | about 2 MB on open (photos load as you scroll) |
-| 27th (`messages27.html`) | 151.8 MB | 3.8 MB |
-
-Earlier problems that are now fixed:
-- The 27th page no longer loads 152 MB of PNGs.
-- The 24th, 25th and 26th pages use WebP photos.
-- The 25th page no longer logs errors about missing previous and next buttons.
-- The 23rd page loops over 32 people, matching the HTML.
-- The loading page redirects to the newest page after 30 seconds.
-- Unused JS files and HEIC photos have been removed.
-
-## Remaining issues and ideas
-
-1. **Original photos and location data.** The 23–26 JPG originals are still in the repository (about 116 MB in the working folder, and `.git` is about 263 MB). Some originals contain GPS data, which also stays in the Git history. Deleting the files is a separate decision, since the history keeps them.
-2. **Unused file.** `IMG/London.webp` is not referenced, because the cover uses `London.JPG`. It can be deleted.
-3. **26th page fallback.** `JS/messages26.js` has a fallback path, `photo${(i%26)+1}.jpg`, pointing at files that don't exist. It is used only if the message list is shorter than the number of bubbles.
-4. **27th page preloading.** `JS/messages27.js` preloads all 27 photos on load (about 3.8 MB). This is acceptable, but lazy loading would save data on phones.
-5. **Cover size.** The cover photos are still full-size JPGs. Converting them to a larger WebP (for example 2000 px) would save data while keeping the screen-filling quality.
-6. **CDN dependencies.** The cover needs jQuery and slick, and the pages need Google Fonts. If a CDN is unavailable, the affected page looks wrong.
