@@ -16,7 +16,7 @@ index.html  ──"▻ Click"──▶  loading.html  ──▶  HTML/messages23
 ```
 index.html            Cover: photo slideshow (jQuery + slick, from CDN)
 loading.html          Loading animation and the year menu (.year-menu-list)
-HTML/                 messages23-27.htmls for each year 
+HTML/                 messages23-27.html for each year 
 CSS/                  sanitize.css (shared reset), index.css, loading.css, messages23–27.css
 JS/                   script.js (cover), loading.js, messages23–27.js
 IMG/                  23rd photos and the cover photos (cover photos stay JPG)
@@ -76,7 +76,7 @@ For age `NN` (year = 1999 + NN):
 - Lazy load anything off screen (`loading="lazy"`, `decoding="async"`), and preload only what is shown next.
 - Request only the Google Fonts families and weights a page uses.
 - Animate `transform` and `opacity` only, and stop animation loops that are not visible.
-- Photos can contain GPS data. The conversion script removes it from the WebP copies, but the originals still have it.
+- Photos can contain GPS data. The conversion script removes it from the WebP copies, but they remain in Git history.
 
 **Before publishing**
 - Open the cover, the year menu and the new page at phone width (about 390 px) and desktop width (1280 px or more).
